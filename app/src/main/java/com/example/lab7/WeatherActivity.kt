@@ -16,13 +16,22 @@ import java.util.Locale
 import kotlin.math.roundToInt
 
 class WeatherActivity : ComponentActivity() {
+
+    companion object {
+        const val EXTRA_CITY = "extra_city"
+        const val EXTRA_ERROR = "extra_error"
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val city = intent.getStringExtra(EXTRA_CITY)?.trim().orEmpty()
+
         setContent {
             MaterialTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     val dummyWeather = WeatherData(
-                        cityName = "Tarnów",
+                        cityName = city.ifEmpty { "Tarnów" },
                         description = "Zachmurzenie małe",
                         temp = 17.0,
                         feelsLike = 17.0,

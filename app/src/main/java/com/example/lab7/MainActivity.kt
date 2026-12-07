@@ -1,8 +1,12 @@
 package com.example.lab7
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -16,8 +20,29 @@ class MainActivity : ComponentActivity() {
         setContent {
             MaterialTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
+                    var errorFromWeather by rememberSaveable { mutableStateOf<String?>(null) }
+                    var isLaunching by remember { mutableStateOf(false) }
+
+                    val weatherLauncher = rememberLauncherForActivityResult(
+                        contract = ActivityResultContracts.StartActivityForResult()
+                    ) { result ->
+                        isLaunching = false
+                        if (result.resultCode == Activity.RESULT_CANCELED) {
+                            errorFromWeather = result.data?.getStringExtra(WeatherActivity.EXTRA_ERROR)
+                        }
+                    }
+
                     MainScreen(
+                        externalError = errorFromWeather,
+                        onErrorConsumed = { errorFromWeather = null },
                         onCheckWeather = { city ->
+                            if (!isLaunching) {
+                                isLaunching = true
+                                val intent = Intent(this, WeatherActivity::class.java).apply {
+                                    putExtra(WeatherActivity.EXTRA_CITY, city)
+                                }
+                                weatherLauncher.launch(intent)
+                            }
                         }
                     )
                 }
