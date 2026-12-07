@@ -30,8 +30,3 @@ Dwuekranowa aplikacja mobilna na system Android napisana w języku **Kotlin** z 
 * **Nawigacja i stan:** `ActivityResultContracts.StartActivityForResult`, `rememberSaveable`, `SharedPreferences`
 * **API:** [OpenWeatherMap Current Weather Data API](https://openweathermap.org/current)
 
-## Konfiguracja i uruchomienie
-
-1. Sklonuj repozytorium:
-   ```bash
-   git clone <adres-repozytorium>
