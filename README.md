@@ -15,11 +15,11 @@ Dwuekranowa aplikacja mobilna na system Android napisana w języku **Kotlin** z 
 
 | Ekran główny (`MainActivity`) | Szczegóły pogody (`WeatherActivity`) |
 | :---: | :---: |
-| ![Ekran główny](screenshots/1_2.png) | ![Szczegóły pogody](screenshots/2_2.png) |
+| ![Ekran główny](1.png) | ![Szczegóły pogody](2.png) |
 
 | Obsługa błędnej nazwy miasta (`HTTP 404`) | Obsługa braku połączenia z siecią |
 | :---: | :---: |
-| ![Błędna nazwa miasta](screenshots/3_2.png) | ![Brak internetu](screenshots/4_2.png) |
+| ![Błędna nazwa miasta](3.png) | ![Brak internetu](4.png) |
 
 ## Technologie i architektura
 
