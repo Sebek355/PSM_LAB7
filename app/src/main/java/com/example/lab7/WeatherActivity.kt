@@ -107,6 +107,12 @@ class WeatherActivity : ComponentActivity() {
                 HttpURLConnection.HTTP_OK -> {
                     val body = connection.inputStream.bufferedReader().use { it.readText() }
                     val weather = parseWeatherJson(body)
+
+                    getSharedPreferences("weather_prefs", MODE_PRIVATE)
+                        .edit()
+                        .putString("last_city", city)
+                        .apply()
+
                     FetchResult.Ok(weather)
                 }
                 HttpURLConnection.HTTP_NOT_FOUND -> {

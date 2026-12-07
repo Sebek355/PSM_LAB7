@@ -17,6 +17,11 @@ import androidx.compose.ui.unit.dp
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val savedCity = getSharedPreferences("weather_prefs", MODE_PRIVATE)
+            .getString("last_city", "")
+            .orEmpty()
+
         setContent {
             MaterialTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
@@ -33,6 +38,7 @@ class MainActivity : ComponentActivity() {
                     }
 
                     MainScreen(
+                        initialCity = savedCity,
                         externalError = errorFromWeather,
                         onErrorConsumed = { errorFromWeather = null },
                         onCheckWeather = { city ->
